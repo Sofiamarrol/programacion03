@@ -111,6 +111,14 @@ public class Usuario {
 		
 		return valida;
 	}
+	private String passwordOculta() {
+		String passOculta="";
+		
+		for(int i=0; i<this.password.length();i++) {
+			passOculta+="*";
+		}
+		return passOculta;
+	}
 
 	
 	
