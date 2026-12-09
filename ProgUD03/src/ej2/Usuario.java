@@ -119,9 +119,6 @@ public class Usuario {
 		}
 		return passOculta;
 	}
-
-	
-	
 	@Override
 	public String toString() {
 		return "Usuario [username=" + username + ", email=" + email + ", password= " + password + ", rol=" + rol
