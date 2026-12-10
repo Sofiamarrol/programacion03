@@ -11,7 +11,7 @@ public class TarjetaCredito {
 	private Titular titular;
 	
 	public TarjetaCredito() {
-		
+		setSaldoDispuesto(0.0);
 	}
 	
 	public TarjetaCredito(String numeroTarjeta,String cvv, RedTarjeta red, Double limiteCredito,Titular titular) {
@@ -20,7 +20,7 @@ public class TarjetaCredito {
 		setRed(red);
 		setLimiteCredito(limiteCredito);
 		setTitular(titular);
-		this.saldoDispuesto = 0.0;
+		setSaldoDispuesto(0.0);
 	}
 	public String getNumeroTarjeta() {
 		return this.numeroTarjeta;
@@ -55,6 +55,7 @@ public class TarjetaCredito {
 		if(titular==null) {
 			throw new IllegalArgumentException("Este campo no puede ser nulo");
 		}
+		this.titular=titular;
 	}
 	
 	public Double getlimiteCredito() {
@@ -64,5 +65,40 @@ public class TarjetaCredito {
 		if(limiteCredito<500.0||limiteCredito>10000.0) {
 			throw new IllegalArgumentException("El crédito debe estar entre 500.0 y 10000.0");
 		}
+		this.limiteCredito=limiteCredito;
 	}
+	
+	public Double getSaldoDispuesto() {
+		return this.saldoDispuesto;
+	}
+	public void setSaldoDispuesto(Double SaldoDispuesto) {
+		this.saldoDispuesto=saldoDispuesto;
+	}
+	
+	
+	public Double getCreditoDisponible() {
+		return this.limiteCredito - this.saldoDispuesto;
+	}
+	
+	public Double realizarPago(Double importe, Integer cuotas) {
+		if(this.titular.getBloqueado()) {
+			throw new IllegalArgumentException("El titular está bloqueado");
+		}
+		if(importe==null||importe<=0) {
+			throw new IllegalArgumentException("El importe debe ser positivo");
+		}
+		if(cuotas==null||cuotas<1||cuotas>24) {
+			throw new IllegalArgumentException("Las cuotas deben estar entre 1 y 24 meses");
+		}
+	}
+	
+	public void amortizarDeuda(Double cantidad) {
+		if(cantidad==null||cantidad<=0.0) {
+			throw new IllegalArgumentException("La cantidad debe ser positiva");
+		}
+		if(cantidad>this.saldoDispuesto) {
+			throw new IllegalArgumentException("No puedes amortizar más deuda del saldo");
+		}
+	this.saldoDispuesto -=cantidad;
+}
 }
