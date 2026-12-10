@@ -3,10 +3,15 @@ package ejITV;
 import java.time.LocalDate;
 
 public class RevisionITV {
-	public String codigoInforme;
-	public Vehiculo vehiculo;
-	public LocalDate fechaInspeccion;
-	public Boolean favorable;
+	
+	public static final Double TARIFA_BASE=45.06;
+	public static final Double RECARGO_EMISIONES=12.00;
+	public static final Double DESCUENTO_ELECTRICO=0.25;
+	
+	private String codigoInforme;
+	private Vehiculo vehiculo;
+	private LocalDate fechaInspeccion;
+	private Boolean favorable;
 	
 	public RevisionITV() {
 		
@@ -58,6 +63,13 @@ public class RevisionITV {
 			throw new IllegalArgumentException("No puede ser nulo");
 		}
 		this.favorable=favorable;
+	}
+	
+	public Double calcularCosteInspeccion() {
+		
+	}
+	public LocalDate calcularProximaITV() {
+		
 	}
 
 
