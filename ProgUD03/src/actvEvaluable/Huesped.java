@@ -68,5 +68,4 @@ public class Huesped {
 	public void setCategoria(String categoria) {
 		this.categoria=Categoria.valueOf(categoria.toUpperCase());
 	}
-
 }
