@@ -23,13 +23,13 @@ public class Huesped {
 		if(codigoCliente==null) {
 			throw new IllegalArgumentException("No puede ser nulo");
 		}
-		if(codigoCliente.trim().toUpperCase().length()!=8 && !codigoCliente.trim().toUpperCase().startsWith("CLI-")) {
+		if(codigoCliente.trim().toUpperCase().length()!=8 || !codigoCliente.trim().toUpperCase().startsWith("CLI-")) {
 			throw new IllegalArgumentException("Debe tener 8 caracteres y empezar por CLI-");
 		}
-		if(!codigoCliente.trim().toUpperCase().endsWith("ES")||!codigoCliente.trim().toUpperCase().endsWith("PT")) {
+		if(!codigoCliente.trim().toUpperCase().endsWith("ES")&& !codigoCliente.trim().toUpperCase().endsWith("PT")) {
 			throw new IllegalArgumentException("Debe terminar en  \"ES\" o \"PT\" ");
 		}
-		this.codigoCliente=codigoCliente;
+		this.codigoCliente=codigoCliente.toUpperCase();
 	}
 	
 	
@@ -56,7 +56,7 @@ public class Huesped {
 		if(!email.trim().toLowerCase().contains("@")) {
 			throw new IllegalArgumentException("Debe contener @");
 		}
-		if(!email.trim().toLowerCase().endsWith(".com")||!email.trim().toLowerCase().endsWith(".es")) {
+		if(!email.trim().toLowerCase().endsWith(".com")&&!email.trim().toLowerCase().endsWith(".es")) {
 			throw new IllegalArgumentException("Debe acabar en .com o .es");
 		}
 		this.email=email;
